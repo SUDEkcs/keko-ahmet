@@ -6,11 +6,9 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <title>Anasayfa | Keko Ahmet İnşaat Malzemeleri</title>
   <meta name="description" content="Keko Ahmet İnşaat Malzemeleri; yapı ve tadilat projeleriniz için ihtiyaç duyduğunuz ürünleri keşfedin.">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="assets/css/style.css" rel="stylesheet">
+  <script>/* Yazı tipini CSS'i beklemeden indir (dosyadan açılınca gerek yok). */ if (location.protocol !== "file:") ["instrument-sans", "instrument-sans-tr"].forEach(function (f) { var l = document.createElement("link"); l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = ""; l.href = "assets/fonts/" + f + ".woff2"; document.head.appendChild(l); });</script>
+  <link href="assets/css/site.min.css" rel="stylesheet">
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"eager"}],"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
   <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Ana menü">
@@ -40,10 +38,11 @@
   </nav>
 
   <main>
-    <header class="hero-home">
+    <header class="hero-home" style="background-image:url(data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAACQBQCdASogABIAPu1sq08ppqOiMBgIATAdiWUAuwMuG6aR77mT/Ci/46xrDRZN/AkFWDBUgAD+q9VdF5ecMv2EbcgsufMNXPEMs0Cw6yxN4e+nyxhjvurQEhFYjfn1ANJcTsoY+2eNyI+Z+TdjfJkNmVNjUAaVVsznCKBlpAubUjdBAtPRIoy+ANK/7wUIkacCfT/0ujkXJ3yvCBsfO1bhssl3uiEK72Yh+FieEvEgCM5/xBg/CfLAtMCcwRGSfhkWfB+2zAiDuYyAFfczE0pluVpMszfgAAA=)">
       <picture>
-        <source type="image/webp" srcset="assets/img/hero/depo-1200.webp 1200w, assets/img/hero/depo-1600.webp 1600w, assets/img/hero/depo-2400.webp 2400w" sizes="100vw">
-        <img class="hero-bg" src="assets/img/hero/depo.jpg" srcset="assets/img/hero/depo-1200.jpg 1200w, assets/img/hero/depo.jpg 2400w" sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high">
+        <source type="image/avif" srcset="assets/img/hero/depo-960.avif 960w, assets/img/hero/depo-1440.avif 1440w, assets/img/hero/depo-1920.avif 1920w, assets/img/hero/depo-2400.avif 2400w" sizes="100vw">
+        <source type="image/webp" srcset="assets/img/hero/depo-960.webp 960w, assets/img/hero/depo-1440.webp 1440w, assets/img/hero/depo-1920.webp 1920w, assets/img/hero/depo-2400.webp 2400w" sizes="100vw">
+        <img class="hero-bg" src="assets/img/hero/depo-1200.jpg" width="2400" height="1350" alt="" fetchpriority="high">
       </picture>
       <div class="container hero-content">
         <div class="hero-copy">
@@ -211,7 +210,7 @@
   </div>
   <p class="visually-hidden" aria-live="polite" data-cart-live></p>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/bootstrap.min.js" defer></script>
   <script src="assets/js/sepet.js" defer></script>
   <script src="assets/js/onyukle.js" defer></script>
 </body>

@@ -1,3 +1,7 @@
+/* Kaynak dosya. Sayfalar bunun Bootstrap ve yazı tipleriyle birleştirilip
+   küçültülmüş hâli olan site.min.css'i kullanır; burada değişiklik yapınca
+   site.min.css yeniden üretilmelidir. */
+
 /* Renkler: kraft torba kâğıdından türeyen sıcak nötrler, lacivert ve logodaki turuncu. */
 :root {
   --brand-dark: #202a35;
@@ -220,6 +224,9 @@ h3,
   overflow: hidden;
   color: #fff;
   background-color: var(--brand-dark);
+  /* Asıl görsel gelene kadar satır içi küçük önizleme büyütülerek gösterilir. */
+  background-size: cover;
+  background-position: 65% center;
 }
 
 .hero-bg {
@@ -383,9 +390,16 @@ a.feature-card:hover h3 {
   object-fit: cover;
 }
 
+/* Görsel gelene kadar boş kutu yerine kraft tonu görünsün. */
+.gallery-image,
+.about-image {
+  background-color: var(--kraft);
+}
+
 .about-image {
   min-height: 340px;
   width: 100%;
+  height: auto;
   object-fit: cover;
   border-radius: 0.75rem;
 }

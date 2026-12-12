@@ -246,6 +246,12 @@
     if (e.key === ANAHTAR) { sepet = oku(); rozet(false); ciz(); }
   });
 
+  /* Sayfa önceden hazırlandıysa ya da geri tuşuyla önbellekten geldiyse
+     arada sepet değişmiş olabilir; gösterilmeden önce yeniden oku. */
+  function yenile() { sepet = oku(); rozet(false); ciz(); }
+  document.addEventListener("prerenderingchange", yenile);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) yenile(); });
+
   rozet(false);
   ciz();
 })();
