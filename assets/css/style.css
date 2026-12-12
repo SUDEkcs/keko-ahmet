@@ -1,0 +1,873 @@
+/* Renkler: kraft torba kâğıdından türeyen sıcak nötrler, lacivert ve logodaki turuncu. */
+:root {
+  --brand-dark: #202a35;
+  --brand-accent: #e4a33a;
+  --brand-accent-ink: #875409;
+  --kraft: #ebe1cf;
+  --brand-light: #f3eee4;
+
+  --page: #f8f4ec;
+  --card: #fffcf6;
+  --text: #1f1b16;
+  --text-2: #574e43;
+  --text-3: #73695c;
+  --hairline: rgba(31, 27, 22, 0.1);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bs-body-font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-color: var(--text);
+  --bs-secondary-color: var(--text-2);
+  --bs-border-color: var(--hairline);
+  --bs-link-color-rgb: 31, 27, 22;
+  --bs-link-hover-color-rgb: 135, 84, 9;
+}
+
+body {
+  color: var(--text);
+  background-color: var(--page);
+  font-feature-settings: "tnum";
+}
+
+.text-secondary {
+  color: var(--text-2) !important;
+}
+
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.display-4,
+.display-6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Gezinme: kraft torba rengi bant, yazı logo, sekme gibi aktif çizgi. */
+.site-nav {
+  min-height: 4rem;
+  padding: 0;
+  background-color: var(--kraft);
+  border-bottom: 1px solid rgba(31, 27, 22, 0.12);
+}
+
+.site-nav > .container {
+  min-height: 4rem;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  margin-right: 2rem;
+  padding: 0;
+  color: var(--text);
+}
+
+.navbar-brand:hover {
+  color: var(--text);
+}
+
+/* Logo, "Keko Ahmet" yazısının büyük harf yüksekliğiyle aynı boyda;
+   yazının kutusu da büyük harf yüksekliğine kırpılır, ikisi tam ortalanır. */
+.brand-mark {
+  display: block;
+  width: auto;
+  height: 1cap;
+  margin-right: -0.125rem;
+}
+
+.brand-name,
+.brand-sub {
+  text-box: trim-both cap alphabetic;
+}
+
+.brand-name {
+  font-size: 1em;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.brand-sub {
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(31, 27, 22, 0.22);
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+.site-nav .nav-link {
+  position: relative;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-2);
+  transition: color 150ms var(--ease);
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible,
+.site-nav .nav-link.active {
+  color: var(--text);
+}
+
+.site-nav .navbar-toggler {
+  padding: 0.375rem 0.5rem;
+  border-color: rgba(31, 27, 22, 0.2);
+  border-radius: 0.625rem;
+}
+
+.site-nav .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(228, 163, 58, 0.35);
+}
+
+@media (min-width: 992px) {
+  .site-nav .navbar-collapse,
+  .site-nav .navbar-nav {
+    align-self: stretch;
+  }
+
+  .site-nav .nav-item {
+    display: flex;
+  }
+
+  .site-nav .nav-link {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Aktif sayfa: menünün alt kenarına oturan turuncu çizgi. */
+  .site-nav .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--brand-dark);
+  }
+
+  .site-nav .nav-item:last-child .nav-link {
+    padding-right: 0;
+  }
+
+  .site-nav .nav-item:last-child .nav-link.active::after {
+    right: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .site-nav > .container {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .site-nav .navbar-collapse {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .site-nav .nav-link {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .site-nav .nav-link.active {
+    color: var(--brand-accent-ink);
+  }
+
+  .site-nav .nav-item:last-child .nav-link {
+    border-bottom: 0;
+  }
+}
+
+/* Bölüm üstündeki küçük etiket: düz yazı, sadece renkle ayrılır. */
+.eyebrow {
+  color: var(--brand-accent-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* Torba baskısı gibi bilgi satırı: ambalaj, ürün sayısı, adres. */
+.spec {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+/* Ana sayfa girişi: depo görseli tam genişlikte, yazı koyulaştırılmış sol tarafta. */
+.hero-home {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(560px, calc(100vh - 4rem));
+  padding: 5rem 0;
+  overflow: hidden;
+  color: #fff;
+  background-color: var(--brand-dark);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+}
+
+.hero-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(17, 22, 28, 0.9) 0%, rgba(17, 22, 28, 0.74) 36%, rgba(17, 22, 28, 0.18) 66%, rgba(17, 22, 28, 0) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-copy {
+  max-width: 36rem;
+}
+
+.hero-home h1 {
+  max-width: 15ch;
+  color: #fff;
+}
+
+.hero-home .eyebrow {
+  color: var(--brand-accent);
+}
+
+.hero-home .lead {
+  max-width: 34rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Butonlar */
+.btn {
+  font-weight: 500;
+  border-radius: 0.625rem;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-lg {
+  font-size: 1rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.btn-brand {
+  color: var(--brand-dark);
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+  color: var(--brand-dark);
+  background-color: #eeb24f;
+  border-color: #eeb24f;
+}
+
+.btn-outline-dark {
+  color: var(--text);
+  background-color: var(--card);
+  border-color: rgba(31, 27, 22, 0.16);
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus {
+  color: var(--text);
+  background-color: var(--brand-light);
+  border-color: rgba(31, 27, 22, 0.24);
+}
+
+.btn-dark {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--brand-accent-ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.section-soft {
+  background-color: var(--brand-light);
+}
+
+.bg-white {
+  background-color: var(--card) !important;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--card);
+}
+
+/* Kartlar: yerinde durur, üzerine gelince sadece kenarı koyulaşır. */
+.feature-card,
+.gallery-card {
+  height: 100%;
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: border-color 150ms var(--ease);
+}
+
+a.feature-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.feature-card:hover,
+.gallery-card:hover {
+  border-color: rgba(31, 27, 22, 0.22);
+}
+
+a.feature-card:hover h3 {
+  color: var(--brand-accent-ink);
+}
+
+.feature-mark {
+  display: block;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+.gallery-card picture {
+  display: block;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.about-image {
+  min-height: 340px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.contact-card {
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+}
+
+.form-control,
+.form-select {
+  border-color: rgba(31, 27, 22, 0.16);
+  border-radius: 0.625rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand-accent-ink);
+  box-shadow: 0 0 0 3px rgba(228, 163, 58, 0.25);
+}
+
+/* Hakkımızda listesindeki sıra numarası */
+.step-no {
+  flex: 0 0 auto;
+  min-width: 1.75rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--brand-accent-ink);
+}
+
+/* Alt bilgi: lacivert; firma, adres ve iletişim sütunları, altta ders notu. */
+.site-footer {
+  padding: 4rem 0 2.5rem;
+  color: #c9ced4;
+  background-color: var(--brand-dark);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.site-footer a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+.site-footer a:hover {
+  color: var(--brand-accent);
+}
+
+.footer-top {
+  padding-bottom: 2.5rem;
+}
+
+.footer-brand {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-blurb {
+  max-width: 24rem;
+  color: #aab2bc;
+}
+
+.footer-label {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--brand-accent);
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+/* Adresler haritada açılır. */
+.site-footer address a {
+  color: inherit;
+}
+
+.site-footer address a:hover {
+  color: var(--brand-accent);
+}
+
+.address-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 0.2em;
+  transition: color 150ms var(--ease), text-decoration-color 150ms var(--ease);
+}
+
+.address-link:hover {
+  color: var(--brand-accent-ink);
+  text-decoration-color: currentColor;
+}
+
+.footer-contact {
+  display: grid;
+  gap: 0.25rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8125rem;
+  color: #8f99a5;
+}
+
+/* Hazırlayan bilgisi: alt bilginin en altında, sağda. */
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.footer-author {
+  color: #c9ced4;
+  text-align: right;
+}
+
+.footer-author strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-author-no {
+  display: block;
+  margin-top: 0.125rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sepet ikonu ve rozeti */
+.cart-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-left: auto;
+  margin-right: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.625rem;
+  color: var(--text);
+  background: transparent;
+  transition: background-color 150ms var(--ease);
+}
+
+.cart-button:hover {
+  background-color: rgba(31, 27, 22, 0.06);
+}
+
+.cart-button:focus-visible {
+  outline: 2px solid var(--brand-dark);
+  outline-offset: 2px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  border-radius: 0.5625rem;
+  color: var(--brand-dark);
+  background-color: var(--brand-accent);
+  box-shadow: 0 0 0 2px var(--kraft);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-badge.is-bump {
+  animation: rozet 300ms var(--ease);
+}
+
+@keyframes rozet {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Telefonda marka, sepet ve menü düğmesi tek satıra sığsın. */
+@media (max-width: 991.98px) {
+  .site-nav .navbar-brand {
+    margin-right: 0.5rem;
+  }
+
+  .cart-button {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: 0.25rem;
+  }
+
+  .site-nav .navbar-toggler {
+    padding: 0.25rem 0.375rem;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .site-nav .navbar-brand {
+    font-size: 1.3125rem;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .site-nav .brand-sub {
+    display: none;
+  }
+}
+
+@media (min-width: 992px) {
+  .site-nav .navbar-collapse {
+    order: 1;
+  }
+
+  .cart-button {
+    order: 2;
+    margin-left: 1.25rem;
+    margin-right: 0;
+  }
+}
+
+/* Ürün kartı: fiyat ve sepete ekle */
+.product-grid .gallery-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-grid .gallery-card > .p-3 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.product-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.product-price {
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-add {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--brand-dark);
+  color: var(--brand-dark);
+  background-color: transparent;
+  font-size: 0.875rem;
+}
+
+.btn-add:hover,
+.btn-add.is-added {
+  color: #fff;
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+/* Yandan açılan sepet paneli */
+.cart-panel {
+  --bs-offcanvas-width: 26rem;
+  --bs-offcanvas-bg: var(--page);
+  --bs-offcanvas-border-color: var(--hairline);
+}
+
+.cart-panel .offcanvas-header {
+  min-height: 4rem;
+  background-color: var(--kraft);
+  border-bottom: 1px solid rgba(31, 27, 22, 0.12);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.cart-item:first-child {
+  padding-top: 0;
+}
+
+.cart-item img {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.cart-item-name {
+  margin-bottom: 0.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cart-item-total {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(31, 27, 22, 0.16);
+  border-radius: 0.5rem;
+  background-color: var(--card);
+}
+
+.qty button {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--text);
+  background: transparent;
+  font-size: 1rem;
+  transition: background-color 150ms var(--ease);
+}
+
+.qty button:hover {
+  background-color: rgba(31, 27, 22, 0.06);
+}
+
+.qty span {
+  min-width: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.cart-remove {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  color: var(--text-3);
+  background: none;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cart-remove:hover {
+  color: var(--brand-accent-ink);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1rem 0 0.25rem;
+  font-size: 1.0625rem;
+}
+
+.cart-total strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cart-form {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.cart-sent,
+.cart-empty {
+  padding: 1.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  background-color: var(--card);
+}
+
+@media (max-width: 575.98px) {
+  .hero-home {
+    min-height: 0;
+    padding: 4rem 0;
+  }
+
+  .hero-home::before {
+    background: rgba(17, 22, 28, 0.72);
+  }
+
+  .display-4 {
+    font-size: 2.375rem;
+  }
+
+  .brand-sub {
+    font-size: 0.75rem;
+  }
+
+  .footer-author {
+    text-align: left;
+  }
+
+  .site-footer {
+    padding-top: 3rem;
+  }
+
+  /* Ürünler: telefonda satırda iki kart sığsın diye kartları sıkılaştır. */
+  .product-grid .gallery-image {
+    height: 140px;
+  }
+
+  .product-grid .p-3 {
+    padding: 0.75rem !important;
+  }
+
+  .product-grid .eyebrow {
+    font-size: 0.75rem;
+  }
+
+  .product-grid h2 {
+    font-size: 0.9375rem;
+  }
+
+  .product-grid .text-secondary {
+    font-size: 0.8125rem;
+  }
+
+  .product-grid .product-price {
+    font-size: 1rem;
+  }
+
+  .product-grid .btn-add {
+    width: 100%;
+    padding: 0.375rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Galeri: telefonda satırda iki görsel. */
+  .gallery-grid .gallery-image {
+    height: 140px;
+  }
+
+  .gallery-grid .p-3 {
+    padding: 0.75rem !important;
+  }
+
+  .gallery-grid h2 {
+    font-size: 0.9375rem;
+  }
+
+  .gallery-grid .text-secondary {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .product-grid .spec {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

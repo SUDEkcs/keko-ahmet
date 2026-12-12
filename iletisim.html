@@ -3,25 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <title>İletişim | Keko Ahmet İnşaat Malzemeleri</title>
   <meta name="description" content="Keko Ahmet İnşaat Malzemeleri ile ürün, proje ve iş birliği konularında iletişime geçin.">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Ana menü">
     <div class="container">
       <a class="navbar-brand" href="anasayfa.html">
-        <img class="brand-logo" src="logo.svg" width="44" height="44" alt="">
-        <span>Keko Ahmet İnşaat Malzemeleri</span>
+        <img class="brand-mark" src="assets/img/logo.svg" width="34" height="32" alt="">
+        <span class="brand-name">Keko Ahmet</span>
+        <span class="brand-sub">İnşaat Malzemeleri</span>
       </a>
+      <button class="cart-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#sepet" aria-controls="sepet" aria-label="Sepet">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-badge" data-cart-count hidden>0</span>
+      </button>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="anaMenu">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link" href="anasayfa.html">Anasayfa</a></li>
-          <li class="nav-item"><a class="nav-link" href="hakkımızda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="urunler.html">Ürünler</a></li>
           <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="iletisim.html">İletişim</a></li>
         </ul>
@@ -33,29 +43,29 @@
     <header class="section-soft py-5">
       <div class="container py-lg-4">
         <p class="eyebrow mb-2">İletişim</p>
-        <h1 class="display-4 fw-bold">Projeniz için bize yazın.</h1>
+        <h1 class="display-4 mb-3">Projeniz için bize yazın</h1>
         <p class="lead text-secondary col-lg-8 mb-0">Ürünlerimiz, ihtiyaçlarınız veya projenizle ilgili sorularınızı bize iletin.</p>
       </div>
     </header>
 
     <section class="py-5">
       <div class="container py-lg-3">
-        <div class="row g-5">
+        <div class="row g-4 g-lg-5">
           <div class="col-lg-5">
             <p class="eyebrow mb-2">Size nasıl yardımcı olabiliriz?</p>
-            <h2 class="h2 fw-bold mb-3">İhtiyacınızı paylaşın.</h2>
+            <h2 class="h2 mb-3">İhtiyacınızı paylaşın</h2>
             <p class="text-secondary">Aradığınız ürün grubunu veya projenizin kapsamını kısaca anlatın. Size dönüş yapabilmemiz için iletişim bilgilerinizi eklemeyi unutmayın.</p>
             <div class="contact-card p-4 mt-4 section-soft">
-              <h3 class="h5 fw-bold">Hangi konularda yazabilirsiniz?</h3>
+              <h3 class="h5">Hangi konularda yazabilirsiniz?</h3>
               <p class="text-secondary mb-0">Ürün seçenekleri, projenizin ihtiyaçları veya inşaat ve tadilat malzemeleriyle ilgili sorularınızı iletebilirsiniz.</p>
             </div>
             <div class="contact-card p-4 mt-3 section-soft">
-              <h3 class="h5 fw-bold">Adresimiz</h3>
-              <address class="text-secondary mb-0">Sanayi Mahallesi, İnşaatçılar Caddesi No: 42/A, Merkez / Bingöl</address>
+              <h3 class="h5">Adresimiz</h3>
+              <address class="text-secondary mb-0"><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sanayi+Mahallesi+%C4%B0n%C5%9Faat%C3%A7%C4%B1lar+Caddesi+42%2FA+Merkez+Bing%C3%B6l" target="_blank" rel="noopener">Sanayi Mahallesi, İnşaatçılar Caddesi No: 42/A, Merkez / Bingöl</a></address>
             </div>
           </div>
           <div class="col-lg-7">
-            <form action="mailto:" method="post" enctype="text/plain">
+            <form action="mailto:kekoahmetinsaat27@example.com" method="post" enctype="text/plain">
               <div class="row g-3">
                 <div class="col-md-6">
                   <label for="adSoyad" class="form-label">Adınız ve soyadınız</label>
@@ -86,25 +96,94 @@
                 </div>
               </div>
             </form>
-            <p class="small text-secondary mt-3 mb-0">Form, cihazınızdaki e-posta uygulamasını açar. Yayına almadan önce formun e-posta hedefini işletmenizin adresiyle güncelleyin.</p>
+            <p class="small text-secondary mt-3 mb-0">Form, cihazınızdaki e-posta uygulamasını açar.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer py-4">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
-      <span>Keko Ahmet İnşaat Malzemeleri</span>
-      <span><a href="anasayfa.html">Anasayfa</a> · <a href="hakkımızda.html">Hakkımızda</a> · <a href="galeri.html">Galeri</a> · <a href="iletisim.html">İletişim</a></span>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-5">
+          <p class="footer-brand mb-2">Keko Ahmet İnşaat Malzemeleri</p>
+          <p class="footer-blurb mb-0">Ustaya, müteahhide ve evini yenileyene kaba yapıdan ince işe kadar yapı malzemesi.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 offset-lg-1">
+          <h2 class="footer-label">Adres</h2>
+          <address class="mb-0"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sanayi+Mahallesi+%C4%B0n%C5%9Faat%C3%A7%C4%B1lar+Caddesi+42%2FA+Merkez+Bing%C3%B6l" target="_blank" rel="noopener">Sanayi Mahallesi<br>İnşaatçılar Caddesi No: 42/A<br>Merkez / Bingöl</a></address>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <h2 class="footer-label">İletişim</h2>
+          <ul class="footer-contact list-unstyled mb-0">
+            <li><a href="tel:+905550002712">0 (555) 000 27 12</a></li>
+            <li><a href="mailto:kekoahmetinsaat27@example.com">kekoahmetinsaat27@example.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          <p class="mb-1">Kullanıcı Deneyimi Tasarımı final projesi</p>
+          <p class="mb-0">Keko Ahmet İnşaat Malzemeleri hayali bir şirkettir; adres, telefon, ürün ve fiyat bilgileri örnektir.</p>
+        </div>
+        <p class="footer-author mb-0">Siteyi hazırlayan <strong>Sude Keçiş</strong> <span class="footer-author-no">Öğrenci no 260051078</span></p>
+      </div>
     </div>
   </footer>
 
-  <aside class="author-badge" aria-label="Siteyi hazırlayan: Sude Keçiş">
-    <span class="author-badge-label">Siteyi hazırlayan</span>
-    <strong>Sude Keçiş</strong>
-  </aside>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <div class="offcanvas offcanvas-end cart-panel" tabindex="-1" id="sepet" aria-labelledby="sepetBaslik">
+    <div class="offcanvas-header">
+      <h2 class="h5 mb-0" id="sepetBaslik">Sepetiniz</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="cart-empty" data-cart-empty>
+        <p class="h6 mb-1">Sepetiniz boş</p>
+        <p class="text-secondary mb-3">Ürünler sayfasında eklediğiniz ürünler burada görünür.</p>
+        <a class="btn btn-brand" href="urunler.html">Ürünleri inceleyin</a>
+      </div>
+      <div data-cart-full hidden>
+        <ul class="cart-list list-unstyled mb-0" data-cart-list></ul>
+        <div class="cart-total">
+          <span>Ara toplam</span>
+          <strong data-cart-total>0 ₺</strong>
+        </div>
+        <p class="spec mb-4">Fiyatlar örnektir. Nakliye ve stok, siparişten sonra teyit edilir.</p>
+        <form class="cart-form" data-cart-form>
+          <h3 class="h6 mb-3">Teslimat bilgileri</h3>
+          <div class="mb-3">
+            <label class="form-label" for="sepetAd">Ad soyad</label>
+            <input class="form-control" id="sepetAd" name="ad" autocomplete="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sepetTel">Telefon</label>
+            <input class="form-control" id="sepetTel" name="telefon" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sepetAdres">Teslimat adresi</label>
+            <textarea class="form-control" id="sepetAdres" name="adres" rows="2" autocomplete="street-address" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sepetNot">Not <span class="text-secondary">(isteğe bağlı)</span></label>
+            <textarea class="form-control" id="sepetNot" name="not" rows="2"></textarea>
+          </div>
+          <button class="btn btn-brand w-100" type="submit">Siparişi gönder</button>
+          <p class="form-hint mt-2 mb-0">Sipariş, e-posta uygulamanızda hazır açılır.</p>
+        </form>
+        <div class="cart-sent" data-cart-sent hidden>
+          <p class="h6 mb-1">Siparişiniz hazırlandı</p>
+          <p class="text-secondary mb-3">E-postayı gönderdikten sonra sepetinizi boşaltabilirsiniz.</p>
+          <button class="btn btn-outline-dark" type="button" data-cart-clear>Sepeti boşalt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-cart-live></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/sepet.js" defer></script>
+  <script src="assets/js/onyukle.js" defer></script>
 </body>
 </html>

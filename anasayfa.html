@@ -3,25 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <title>Anasayfa | Keko Ahmet İnşaat Malzemeleri</title>
   <meta name="description" content="Keko Ahmet İnşaat Malzemeleri; yapı ve tadilat projeleriniz için ihtiyaç duyduğunuz ürünleri keşfedin.">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Ana menü">
     <div class="container">
       <a class="navbar-brand" href="anasayfa.html">
-        <img class="brand-logo" src="logo.svg" width="44" height="44" alt="">
-        <span>Keko Ahmet İnşaat Malzemeleri</span>
+        <img class="brand-mark" src="assets/img/logo.svg" width="34" height="32" alt="">
+        <span class="brand-name">Keko Ahmet</span>
+        <span class="brand-sub">İnşaat Malzemeleri</span>
       </a>
+      <button class="cart-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#sepet" aria-controls="sepet" aria-label="Sepet">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-badge" data-cart-count hidden>0</span>
+      </button>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="anaMenu">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="anasayfa.html">Anasayfa</a></li>
-          <li class="nav-item"><a class="nav-link" href="hakkımızda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="urunler.html">Ürünler</a></li>
           <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
           <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
         </ul>
@@ -30,30 +40,36 @@
   </nav>
 
   <main>
-    <header class="hero hero-home">
-      <div class="container hero-inner py-5">
-        <div class="col-lg-7">
-          <p class="eyebrow mb-3">Keko Ahmet İnşaat Malzemeleri</p>
-          <h1 class="display-4 fw-bold mb-3">Sağlam projeler, doğru malzemeyle başlar.</h1>
-          <p class="lead mb-4">Yeni bir yapıdan küçük bir yenilemeye kadar, projenizin ihtiyaç duyduğu inşaat malzemelerini keşfedin.</p>
-          <a class="btn btn-brand btn-lg me-2 mb-2" href="iletisim.html">Bize ulaşın</a>
-          <a class="btn btn-outline-light btn-lg mb-2" href="galeri.html">Galeriyi inceleyin</a>
+    <header class="hero-home">
+      <picture>
+        <source type="image/webp" srcset="assets/img/hero/depo-1200.webp 1200w, assets/img/hero/depo-1600.webp 1600w, assets/img/hero/depo-2400.webp 2400w" sizes="100vw">
+        <img class="hero-bg" src="assets/img/hero/depo.jpg" srcset="assets/img/hero/depo-1200.jpg 1200w, assets/img/hero/depo.jpg 2400w" sizes="100vw" width="2400" height="1350" alt="" fetchpriority="high">
+      </picture>
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow mb-3">Bingöl, Sanayi Mahallesi</p>
+          <h1 class="display-4 mb-4">Çimentodan boyaya, yapının malzemesi tek depoda</h1>
+          <p class="lead mb-4">Ustaya, müteahhide ve evini yenileyene kaba yapıdan ince işe kadar gereken ürünleri bir arada sunuyoruz.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-brand btn-lg" href="urunler.html">Ürünleri inceleyin</a>
+            <a class="btn btn-ghost btn-lg" href="iletisim.html">Bize ulaşın</a>
+          </div>
         </div>
       </div>
     </header>
 
     <section class="section-soft py-5" aria-labelledby="tanitim-video-baslik">
-      <div class="container py-lg-3">
-        <div class="row align-items-center g-4">
+      <div class="container py-lg-4">
+        <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-5">
-            <p class="eyebrow mb-2">Video tanıtımı</p>
-            <h2 class="display-6 fw-bold" id="tanitim-video-baslik">Kurumsal tanıtım videosu</h2>
-            <p class="text-secondary mb-0">Tanıtım videosunu sayfa içindeki oynatıcıyla çalıştırabilir, durdurabilir ve sesini kontrol edebilirsiniz.</p>
+            <p class="eyebrow mb-2">Tanıtım filmi</p>
+            <h2 class="display-6 mb-3" id="tanitim-video-baslik">Keko Ahmet’i 32 saniyede tanıyın</h2>
+            <p class="text-secondary mb-0">Depomuzu, ürünlerimizi ve nasıl çalıştığımızı kısa tanıtım filmimizde izleyin.</p>
           </div>
           <div class="col-lg-7">
-            <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow">
-              <video class="w-100 h-100" controls playsinline preload="metadata" aria-label="Keko Ahmet İnşaat Malzemeleri tanıtım videosu">
-                <source src="tanitim.mp4" type="video/mp4">
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+              <video class="w-100 h-100" controls playsinline preload="none" poster="assets/video/tanitim-kapak.webp" width="1280" height="720" data-onyukle aria-label="Keko Ahmet İnşaat Malzemeleri tanıtım videosu">
+                <source src="assets/video/tanitim.mp4" type="video/mp4">
                 Tarayıcınız video oynatmayı desteklemiyor.
               </video>
             </div>
@@ -63,82 +79,140 @@
     </section>
 
     <section class="py-5">
-      <div class="container py-lg-3">
-        <div class="row align-items-end mb-4">
-          <div class="col-lg-8">
-            <p class="eyebrow mb-2">İhtiyacınıza uygun çözümler</p>
-            <h2 class="display-6 fw-bold mb-0">Projeniz için aradığınız ürünler</h2>
+      <div class="container py-lg-4">
+        <div class="row align-items-end g-3 mb-4">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-2">Ürün grupları</p>
+            <h2 class="display-6 mb-0">Temelden son kata kadar</h2>
           </div>
-          <div class="col-lg-4 mt-3 mt-lg-0">
-            <p class="text-secondary mb-0">Yapı ve tadilat çalışmalarınızda ihtiyaç duyabileceğiniz temel ürün gruplarını inceleyin.</p>
+          <div class="col-lg-5">
+            <p class="text-secondary mb-0">Kaba yapıdan yalıtıma, boyadan el aletine; işin her aşaması için ürünlerimizi inceleyin.</p>
           </div>
         </div>
         <div class="row g-4">
           <div class="col-md-4">
-            <article class="feature-card p-4">
-              <span class="feature-mark mb-3" aria-hidden="true">01</span>
-              <h3 class="h5 fw-bold">Yapı malzemeleri</h3>
-              <p class="text-secondary mb-0">Yapı ve inşaat işleriniz için temel malzeme seçenekleri.</p>
-            </article>
+            <a class="feature-card p-4" href="urunler.html">
+              <span class="feature-mark mb-3">3 ürün</span>
+              <h3 class="h5 mb-2">Kaba yapı</h3>
+              <p class="text-secondary mb-0">Portland çimento, kırmızı tuğla ve hazır sıva</p>
+            </a>
           </div>
           <div class="col-md-4">
-            <article class="feature-card p-4">
-              <span class="feature-mark mb-3" aria-hidden="true">02</span>
-              <h3 class="h5 fw-bold">Tadilat ürünleri</h3>
-              <p class="text-secondary mb-0">Bakım, yenileme ve tamirat projelerinize yönelik ürünler.</p>
-            </article>
+            <a class="feature-card p-4" href="urunler.html">
+              <span class="feature-mark mb-3">4 ürün</span>
+              <h3 class="h5 mb-2">Yalıtım ve seramik</h3>
+              <p class="text-secondary mb-0">Su yalıtımı, mantolama yapıştırıcısı, seramik karo ve yapıştırıcısı</p>
+            </a>
           </div>
           <div class="col-md-4">
-            <article class="feature-card p-4">
-              <span class="feature-mark mb-3" aria-hidden="true">03</span>
-              <h3 class="h5 fw-bold">Proje ihtiyaçları</h3>
-              <p class="text-secondary mb-0">İşinizin kapsamına göre ürün seçimi ve bilgi için bize danışın.</p>
-            </article>
+            <a class="feature-card p-4" href="urunler.html">
+              <span class="feature-mark mb-3">5 ürün</span>
+              <h3 class="h5 mb-2">Boya, alçı ve el aletleri</h3>
+              <p class="text-secondary mb-0">Saten alçı, cephe astarı, iç cephe boyası, su terazisi ve el testeresi</p>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section-soft py-5">
-      <div class="container py-lg-3">
+      <div class="container py-lg-4">
         <div class="row align-items-center g-4">
-          <div class="col-lg-7">
-            <p class="eyebrow mb-2">Keko Ahmet'i tanıyın</p>
-            <h2 class="display-6 fw-bold">İhtiyacınızı anlayan, işinize uygun seçenekler sunan yaklaşım.</h2>
-            <p class="text-secondary mb-0">İnşaat ve tadilat süreciniz için ürünlerimizi inceleyin; karar vermeden önce aklınızdaki soruları bize iletin.</p>
+          <div class="col-lg-8">
+            <p class="eyebrow mb-2">Keko Ahmet’i tanıyın</p>
+            <h2 class="display-6 mb-3">Hangi ürünün işinize uyduğundan emin değilseniz önce sorun</h2>
+            <p class="text-secondary mb-0">İşinizi anlatın, karar vermeden önce aklınızdaki soruları birlikte netleştirelim.</p>
           </div>
-          <div class="col-lg-5 text-lg-end">
-            <a class="btn btn-dark btn-lg" href="hakkımızda.html">Hakkımızda</a>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-dark btn-lg" href="hakkimizda.html">Hakkımızda</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="py-5">
-      <div class="container py-lg-3 text-center">
-        <p class="eyebrow mb-2">Birlikte başlayalım</p>
-        <h2 class="display-6 fw-bold">Projeniz için bilgi mi arıyorsunuz?</h2>
-        <p class="text-secondary mb-4">İhtiyacınızı paylaşın, size uygun ürünler hakkında konuşalım.</p>
-        <p class="text-secondary mb-4"><strong>Adres:</strong> Sanayi Mahallesi, İnşaatçılar Caddesi No: 42/A, Merkez / Bingöl</p>
-        <a class="btn btn-brand btn-lg" href="iletisim.html">İletişime geçin</a>
-        <a class="btn btn-outline-dark btn-lg ms-2 mt-2 mt-sm-0" href="tel:+905550002712">0 (555) 000 27 12</a>
-        <a class="btn btn-outline-dark btn-lg ms-2 mt-2 mt-sm-0" href="mailto:kekoahmetinsaat27@example.com">kekoahmetinsaat27@example.com</a>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer py-4">
-    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
-      <span>Keko Ahmet İnşaat Malzemeleri</span>
-      <span><a href="anasayfa.html">Anasayfa</a> · <a href="hakkımızda.html">Hakkımızda</a> · <a href="galeri.html">Galeri</a> · <a href="iletisim.html">İletişim</a></span>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-5">
+          <p class="footer-brand mb-2">Keko Ahmet İnşaat Malzemeleri</p>
+          <p class="footer-blurb mb-0">Ustaya, müteahhide ve evini yenileyene kaba yapıdan ince işe kadar yapı malzemesi.</p>
+        </div>
+        <div class="col-sm-6 col-lg-3 offset-lg-1">
+          <h2 class="footer-label">Adres</h2>
+          <address class="mb-0"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sanayi+Mahallesi+%C4%B0n%C5%9Faat%C3%A7%C4%B1lar+Caddesi+42%2FA+Merkez+Bing%C3%B6l" target="_blank" rel="noopener">Sanayi Mahallesi<br>İnşaatçılar Caddesi No: 42/A<br>Merkez / Bingöl</a></address>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <h2 class="footer-label">İletişim</h2>
+          <ul class="footer-contact list-unstyled mb-0">
+            <li><a href="tel:+905550002712">0 (555) 000 27 12</a></li>
+            <li><a href="mailto:kekoahmetinsaat27@example.com">kekoahmetinsaat27@example.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          <p class="mb-1">Kullanıcı Deneyimi Tasarımı final projesi</p>
+          <p class="mb-0">Keko Ahmet İnşaat Malzemeleri hayali bir şirkettir; adres, telefon, ürün ve fiyat bilgileri örnektir.</p>
+        </div>
+        <p class="footer-author mb-0">Siteyi hazırlayan <strong>Sude Keçiş</strong> <span class="footer-author-no">Öğrenci no 260051078</span></p>
+      </div>
     </div>
   </footer>
 
-  <aside class="author-badge" aria-label="Siteyi hazırlayan: Sude Keçiş">
-    <span class="author-badge-label">Siteyi hazırlayan</span>
-    <strong>Sude Keçiş</strong>
-  </aside>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <div class="offcanvas offcanvas-end cart-panel" tabindex="-1" id="sepet" aria-labelledby="sepetBaslik">
+    <div class="offcanvas-header">
+      <h2 class="h5 mb-0" id="sepetBaslik">Sepetiniz</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="cart-empty" data-cart-empty>
+        <p class="h6 mb-1">Sepetiniz boş</p>
+        <p class="text-secondary mb-3">Ürünler sayfasında eklediğiniz ürünler burada görünür.</p>
+        <a class="btn btn-brand" href="urunler.html">Ürünleri inceleyin</a>
+      </div>
+      <div data-cart-full hidden>
+        <ul class="cart-list list-unstyled mb-0" data-cart-list></ul>
+        <div class="cart-total">
+          <span>Ara toplam</span>
+          <strong data-cart-total>0 ₺</strong>
+        </div>
+        <p class="spec mb-4">Fiyatlar örnektir. Nakliye ve stok, siparişten sonra teyit edilir.</p>
+        <form class="cart-form" data-cart-form>
+          <h3 class="h6 mb-3">Teslimat bilgileri</h3>
+          <div class="mb-3">
+            <label class="form-label" for="sepetAd">Ad soyad</label>
+            <input class="form-control" id="sepetAd" name="ad" autocomplete="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sepetTel">Telefon</label>
+            <input class="form-control" id="sepetTel" name="telefon" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sepetAdres">Teslimat adresi</label>
+            <textarea class="form-control" id="sepetAdres" name="adres" rows="2" autocomplete="street-address" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="sepetNot">Not <span class="text-secondary">(isteğe bağlı)</span></label>
+            <textarea class="form-control" id="sepetNot" name="not" rows="2"></textarea>
+          </div>
+          <button class="btn btn-brand w-100" type="submit">Siparişi gönder</button>
+          <p class="form-hint mt-2 mb-0">Sipariş, e-posta uygulamanızda hazır açılır.</p>
+        </form>
+        <div class="cart-sent" data-cart-sent hidden>
+          <p class="h6 mb-1">Siparişiniz hazırlandı</p>
+          <p class="text-secondary mb-3">E-postayı gönderdikten sonra sepetinizi boşaltabilirsiniz.</p>
+          <button class="btn btn-outline-dark" type="button" data-cart-clear>Sepeti boşalt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-cart-live></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/sepet.js" defer></script>
+  <script src="assets/js/onyukle.js" defer></script>
 </body>
 </html> 
